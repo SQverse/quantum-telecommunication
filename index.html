@@ -64,9 +64,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
         <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha384-Gu3KVV2H9d+yA4QDpVB7VcOyhJlAVrcXd0thEjr4KznfaFPLe0xQJyonVxONa4ZC" crossorigin="anonymous" referrerpolicy="no-referrer"
     />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
       
       html, body {
@@ -1712,18 +1712,20 @@
 
       .faq-answer {
         padding: 0 20px;
-        max-height: 0;
+        interpolate-size: allow-keywords;
+        block-size: 0;
         overflow: hidden;
-        transition: max-height 0.3s ease, padding 0.3s ease;
+        transition: block-size 0.3s ease, padding 0.3s ease;
         font-family: "Open Sans", sans-serif;
       }
 
       .faq-item.active .faq-answer {
-        max-height: 300px;
+        block-size: auto;
         padding: 0 20px 20px;
         color: var(--text-dark);
       }
 
+      @media (prefers-reduced-motion: reduce) { .faq-answer { transition: none; } }
       .faq-item.active .faq-toggle i {
         transform: rotate(180deg);
       }
@@ -4028,11 +4030,14 @@
   opacity: 0;
   animation: heroFadeUp 0.9s ease forwards;
 }
+@supports (animation-delay: calc(sibling-index() * 0.1s)) { .hero-full__content > * { animation-delay: calc((sibling-index() - 1) * .15s); } }
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
 .hero-full__content > *:nth-child(2) { animation-delay: 0.15s; }
 .hero-full__content > *:nth-child(3) { animation-delay: 0.3s; }
 .hero-full__content > *:nth-child(4) { animation-delay: 0.45s; }
 .hero-full__content > *:nth-child(5) { animation-delay: 0.6s; }
 .hero-full__content > *:nth-child(6) { animation-delay: 0.75s; }
+}
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -4808,9 +4813,11 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 /* Aksen cyan versi terang untuk teks di atas latar gelap */
 [class*="hero"] .text-orange,.cta-title span,.cta-main-title span,.cta-main-title .text-orange{color:#5cc8f0!important;-webkit-text-fill-color:#5cc8f0!important}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-  </head>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style id="qa-style">:where(img){height:auto}.skip-link{position:fixed;top:12px;left:12px;z-index:10000;padding:10px 18px;border-radius:10px;background:#1a3c6e;color:#fff;font:600 14px/1.2 "Poppins",sans-serif;text-decoration:none;transform:translateY(-200%)}.skip-link:focus{transform:none;outline:3px solid #5cc8f0;outline-offset:2px}#konten:focus{outline:none}</style>
+</head>
   <body>
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <header class="qh qh-fixed">
       <div class="container header-content">
         <div class="logo">
@@ -4845,6 +4852,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         </div>
       </div>
     </header>
+<main>
 
 <section id="home" class="hero-full">
   <div class="hero-full__bg" style="background-image: url('assets/photos/CTA/hero1.jpg');"></div>
@@ -4852,7 +4860,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
   <div class="hero-full__content">
     <span class="hero-full__eyebrow"><i class="ph-bold ph-graduation-cap" aria-hidden="true"></i>Lembaga Pelatihan Kerja</span>
-    <h1 class="hero-full__title">Quantum<span>Telecommunication</span></h1>
+    <h1 id="konten" tabindex="-1" class="hero-full__title">Quantum<span>Telecommunication</span></h1>
     <p class="hero-full__slogan">Pelatihan <i>&bull;</i> Magang <i>&bull;</i> Kerja</p>
     <p class="hero-full__tagline">Melatih Teknisi Ponsel yang Amanah, Jujur, Handal dan Profesional</p>
     <div class="hero-full__actions">
@@ -4892,13 +4900,13 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
   <div class="banner-slider__wrap">
     <div class="swiper banner-slider__swiper">
       <div class="swiper-wrapper">
-        <div class="swiper-slide"><img src="assets/photos/mitra/banner-bplus-hcb.jpg" alt="BPlus x HCB - Original Battery" loading="lazy"></div>
-        <div class="swiper-slide"><img src="assets/photos/mitra/banner-digitalways.jpg" alt="Digital Ways" loading="lazy"></div>
-        <div class="swiper-slide"><img src="assets/photos/hero/logo titan.jpg.jpeg" alt="Titan" loading="lazy"></div>
-        <div class="swiper-slide"><img src="assets/photos/mitra/banner-braderparts.jpg" alt="BraderParts" loading="lazy"></div>
-        <div class="swiper-slide"><img src="assets/photos/mitra/banner-bt-acc.jpg" alt="BT-ACC - Baterai Terbaik untuk Ponsel Anda" loading="lazy"></div>
-        <div class="swiper-slide"><img src="assets/photos/mitra/banner-meetoo-sunshine.jpg" alt="Meetoo &amp; Sunshine - Ganti LCD? Ingat Meetoo &amp; Sunshine" loading="lazy"></div>
-        <div class="swiper-slide"><img src="assets/photos/mitra/mitra5-landscape.png" alt="OG Original Quality x Super Sunshine" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1600" height="862" src="assets/photos/mitra/banner-bplus-hcb.jpg" alt="BPlus x HCB - Original Battery" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1600" height="834" src="assets/photos/mitra/banner-digitalways.jpg" alt="Digital Ways" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1920" height="1920" src="assets/photos/hero/logo titan.jpg.jpeg" alt="Titan" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1080" height="601" src="assets/photos/mitra/banner-braderparts.jpg" alt="BraderParts" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1080" height="608" src="assets/photos/mitra/banner-bt-acc.jpg" alt="BT-ACC - Baterai Terbaik untuk Ponsel Anda" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1080" height="608" src="assets/photos/mitra/banner-meetoo-sunshine.jpg" alt="Meetoo &amp; Sunshine - Ganti LCD? Ingat Meetoo &amp; Sunshine" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1425" height="801" src="assets/photos/mitra/mitra5-landscape.png" alt="OG Original Quality x Super Sunshine" loading="lazy"></div>
       </div>
     </div>
     <button class="banner-slider__nav banner-slider__prev" aria-label="Banner sebelumnya"><i class="ph-bold ph-caret-left"></i></button>
@@ -5045,7 +5053,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
     <div class="hq-why">
       <div class="hq-why__img">
-        <img src="assets/photos/section/tentang-kami.jpg" alt="Peserta praktik servis HP di kelas LPK Quantum" loading="lazy">
+        <img width="995" height="653" src="assets/photos/section/tentang-kami.jpg" alt="Peserta praktik servis HP di kelas LPK Quantum" loading="lazy">
       </div>
       <ul class="hq-why__list">
         <li><i class="ph-bold ph-wrench"></i><div><b>70% praktik.</b> Setiap peserta Kelas Offline mendapat meja kerja sendiri, lengkap dengan solder station, multimeter, power supply, dan mikroskop.</div></li>
@@ -5104,9 +5112,9 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     </div>
 
     <div class="hq-logos">
-      <img src="assets/photos/mitra/mitra1.png" alt="Kementerian Ketenagakerjaan Republik Indonesia" loading="lazy">
-      <img src="assets/photos/mitra/mitra2.png" alt="IOM - UN Migration" loading="lazy">
-      <img src="assets/photos/mitra/mitra3-landscape.png" alt="BAMUIS BNI" loading="lazy">
+      <img width="462" height="159" src="assets/photos/mitra/mitra1.png" alt="Kementerian Ketenagakerjaan Republik Indonesia" loading="lazy">
+      <img width="854" height="394" src="assets/photos/mitra/mitra2.png" alt="IOM - UN Migration" loading="lazy">
+      <img width="300" height="168" src="assets/photos/mitra/mitra3-landscape.png" alt="BAMUIS BNI" loading="lazy">
     </div>
     <ul class="hq-chips" aria-label="Lembaga dan media">
       <li>Kementerian Perindustrian</li>
@@ -5120,17 +5128,17 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
     <div class="hq-porto">
       <a class="hq-porto__card" href="menu/kerjasama/pemerintah.html">
-        <img src="assets/photos/kerjasama/negeri/BNSP 2024/bnsp-01.jpg" alt="Sertifikasi kompetensi BNSP 2024" loading="lazy">
+        <img width="1920" height="1080" src="assets/photos/kerjasama/negeri/BNSP 2024/bnsp-01.jpg" alt="Sertifikasi kompetensi BNSP 2024" loading="lazy">
         <span class="hq-porto__badge">Pemerintah</span>
         <div><h3>Kemenperin &amp; BNSP</h3><p>Bimtek di lima kota (2018&ndash;2019) dan sertifikasi kompetensi BNSP 2024.</p></div>
       </a>
       <a class="hq-porto__card" href="menu/kerjasama/swasta.html">
-        <img src="assets/photos/kerjasama/Swasta/BAMUIS I/bamuis1.jpg" alt="Pelatihan BAMUIS BNI angkatan I 2023" loading="lazy">
+        <img width="1563" height="721" src="assets/photos/kerjasama/Swasta/BAMUIS I/bamuis1.jpg" alt="Pelatihan BAMUIS BNI angkatan I 2023" loading="lazy">
         <span class="hq-porto__badge">Swasta</span>
         <div><h3>BAMUIS BNI</h3><p>Dua angkatan pelatihan teknisi ponsel, 2023 dan 2024.</p></div>
       </a>
       <a class="hq-porto__card" href="menu/kerjasama/internasional.html">
-        <img src="assets/photos/kerjasama/Internasional/IOM 2023/IOM-11.jpg" alt="Pelatihan teknisi bersama IOM 2023" loading="lazy">
+        <img width="1920" height="1080" src="assets/photos/kerjasama/Internasional/IOM 2023/IOM-11.jpg" alt="Pelatihan teknisi bersama IOM 2023" loading="lazy">
         <span class="hq-porto__badge">Internasional</span>
         <div><h3>IOM</h3><p>Pelatihan teknisi ponsel bagi pekerja migran, 2023.</p></div>
       </a>
@@ -5156,7 +5164,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     </div>
 
     <figure class="hq-quote">
-      <img src="assets/photos/alumni/alumni1.JPG" alt="Khoirul Hidayat, alumni Kelas Offline 2023" loading="lazy">
+      <img width="1920" height="1080" src="assets/photos/alumni/alumni1.JPG" alt="Khoirul Hidayat, alumni Kelas Offline 2023" loading="lazy">
       <blockquote>
         <p>&ldquo;Setelah lulus dari LPK Quantum, saya membuka service center sendiri dan sekarang dipercaya untuk menangani perbaikan berbagai seri iPhone.&rdquo;</p>
         <figcaption><b>Khoirul Hidayat</b> &middot; Kelas Offline 2023 &middot; kini pemilik service center</figcaption>
@@ -5183,7 +5191,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
         <div class="swiper-slide">
           <div class="instructor-card-minimal">
-            <img src="assets/photos/instruktur/tomi1.JPG" alt="Tomie Sudiarno" loading="lazy">
+            <img width="1591" height="1591" src="assets/photos/instruktur/tomi1.JPG" alt="Tomie Sudiarno" loading="lazy">
             <div class="instructor-info-simple">
               <h5>Tomie Sudiarno</h5>
               <span>Direktur &amp; Instruktur Utama</span>
@@ -5193,7 +5201,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
         <div class="swiper-slide">
           <div class="instructor-card-minimal">
-            <img src="assets/photos/instruktur/jun.jpeg" alt="Djunaedi Sammad" loading="lazy">
+            <img width="1388" height="1600" src="assets/photos/instruktur/jun.jpeg" alt="Djunaedi Sammad" loading="lazy">
             <div class="instructor-info-simple">
               <h5>Djunaedi Sammad</h5>
               <span>Instruktur Senior Hardware</span>
@@ -5203,7 +5211,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
         <div class="swiper-slide">
           <div class="instructor-card-minimal">
-            <img src="assets/photos/instruktur/yosi.webp" alt="Yossi Wahyu Hidayat" loading="lazy">
+            <img width="1280" height="1920" src="assets/photos/instruktur/yosi.webp" alt="Yossi Wahyu Hidayat" loading="lazy">
             <div class="instructor-info-simple">
               <h5>Yossi Wahyu Hidayat</h5>
               <span>Instruktur Hardware</span>
@@ -5213,7 +5221,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
         <div class="swiper-slide">
           <div class="instructor-card-minimal">
-            <img src="assets/photos/instruktur/nandieni-hisma.jpeg" alt="Nandieni Hisma" loading="lazy">
+            <img width="960" height="907" src="assets/photos/instruktur/nandieni-hisma.jpeg" alt="Nandieni Hisma" loading="lazy">
             <div class="instructor-info-simple">
               <h5>Nandieni Hisma</h5>
               <span>Instruktur Software</span>
@@ -5223,7 +5231,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
         <div class="swiper-slide">
           <div class="instructor-card-minimal">
-            <img src="assets/photos/instruktur/ika.jpeg" alt="Ika Fitrianingsih" loading="lazy">
+            <img width="548" height="424" src="assets/photos/instruktur/ika.jpeg" alt="Ika Fitrianingsih" loading="lazy">
             <div class="instructor-info-simple">
               <h5>Ika Fitrianingsih</h5>
               <span>Instruktur Bisnis</span>
@@ -5279,21 +5287,21 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     </div>
     <div class="hq-news">
       <a class="hq-news__card" href="https://vbatponsel.com/" target="_blank" rel="noopener">
-        <img src="assets/photos/section/berita-perkenalan-vbatponsel.jpeg" alt="Aplikasi VBATPONSEL karya LPK Quantum" loading="lazy">
+        <img width="1600" height="699" src="assets/photos/section/berita-perkenalan-vbatponsel.jpeg" alt="Aplikasi VBATPONSEL karya LPK Quantum" loading="lazy">
         <div>
           <p class="hq-news__date"><i class="ph-bold ph-calendar-blank"></i> 1 Agustus 2026</p>
           <h3>VBATPONSEL, Aplikasi Karya LPK Quantum yang Jadi &ldquo;Kamus Digital&rdquo; bagi Teknisi Smartphone</h3>
         </div>
       </a>
       <a class="hq-news__card" href="https://semarangnews.id/2026/06/26/lpk-quantum-kembali-latih-penyandang-disabilitas-jadi-teknisi-hp-siapkan-modal-usaha-hingga-magang/?amp=1" target="_blank" rel="noopener">
-        <img src="assets/photos/section/pelatihan1-disabilitas-semarangnews.jpeg" alt="Pelatihan teknisi HP bagi penyandang disabilitas angkatan kedua" loading="lazy">
+        <img width="1024" height="576" src="assets/photos/section/pelatihan1-disabilitas-semarangnews.jpeg" alt="Pelatihan teknisi HP bagi penyandang disabilitas angkatan kedua" loading="lazy">
         <div>
           <p class="hq-news__date"><i class="ph-bold ph-calendar-blank"></i> 26 Juni 2026</p>
           <h3>LPK Quantum Kembali Latih Penyandang Disabilitas Jadi Teknisi HP, Siapkan Modal Usaha hingga Magang</h3>
         </div>
       </a>
       <a class="hq-news__card" href="menu/detail-roadshow-pontianak.html">
-        <img src="assets/photos/section/roadshow-pontianak.jpg" alt="Roadshow Quantum Telecommunication di Pontianak" loading="lazy">
+        <img width="1920" height="1440" src="assets/photos/section/roadshow-pontianak.jpg" alt="Roadshow Quantum Telecommunication di Pontianak" loading="lazy">
         <div>
           <p class="hq-news__date"><i class="ph-bold ph-calendar-blank"></i> 12 Juni 2026</p>
           <h3>Roadshow Quantum Kembali Hadir di Pontianak, Hadirkan Kelas iPhone Pertama</h3>
@@ -5378,6 +5386,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
   </div>
 </section>
 
+</main>
     <footer class="qf">
       <div class="qf-wrap">
         <div class="qf-cta">
@@ -5462,7 +5471,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     <a href="#home" class="back-to-top">
       <i class="ph-bold ph-arrow-up"></i>
     </a>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <script>
       // Mobile Menu Toggle

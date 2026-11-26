@@ -24,7 +24,7 @@
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon/favicon-192x192.png" />
     <link rel="apple-touch-icon" href="../assets/favicon/apple-touch-icon.png" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10.3.1/swiper-bundle.min.css" integrity="sha384-WDy11dc+3v52BOTt9WHuWenX6bjqGVBwYrU4XtgPIrneMtg1bXhpmWEZECSNrasO" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -33,7 +33,7 @@
     />
         <link
       rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha384-Gu3KVV2H9d+yA4QDpVB7VcOyhJlAVrcXd0thEjr4KznfaFPLe0xQJyonVxONa4ZC" crossorigin="anonymous" referrerpolicy="no-referrer"
     />
     <style>
       /* Variabel Warna untuk Light dan Dark Mode */
@@ -1633,7 +1633,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 /* Aksen cyan versi terang untuk teks di atas latar gelap */
 [class*="hero"] .text-orange,.cta-title span,.cta-main-title span,.cta-main-title .text-orange{color:#5cc8f0!important;-webkit-text-fill-color:#5cc8f0!important}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style id="qp-style">
 /* ===== Hero foto halaman (navbar transparan di atasnya), identik di semua halaman yang memakainya ===== */
 .qp-hero{position:relative;min-height:72vh;min-height:72svh;display:flex;align-items:center;justify-content:center;overflow:hidden!important;color:#fff;text-align:center;padding:0!important;margin:0;opacity:1!important;transform:none!important}
@@ -1642,9 +1642,12 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 .qp-hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,50,.6) 0%,rgba(10,25,50,.68) 55%,rgba(10,25,50,.9) 100%)}
 .qp-hero__content{position:relative;z-index:2;width:100%;max-width:880px;padding:130px 24px 80px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
 .qp-hero__content>*{opacity:0;animation:qpFadeUp .9s ease forwards}
+@supports (animation-delay: calc(sibling-index() * 0.1s)) { .qp-hero__content > * { animation-delay: calc((sibling-index() - 1) * .15s); } }
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
 .qp-hero__content>*:nth-child(2){animation-delay:.15s}
 .qp-hero__content>*:nth-child(3){animation-delay:.3s}
 .qp-hero__content>*:nth-child(4){animation-delay:.45s}
+}
 @keyframes qpFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .qp-crumb{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(5,20,45,.25);font:600 13px/1.3 "Poppins",sans-serif;letter-spacing:.3px;color:#fff}
 .qp-crumb a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s ease}
@@ -1666,8 +1669,10 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 }
 @media (prefers-reduced-motion:reduce){.qp-hero__bg,.qp-hero__content>*{animation:none;opacity:1;transform:none}}
 </style>
+<style id="qa-style">:where(img){height:auto}.skip-link{position:fixed;top:12px;left:12px;z-index:10000;padding:10px 18px;border-radius:10px;background:#1a3c6e;color:#fff;font:600 14px/1.2 "Poppins",sans-serif;text-decoration:none;transform:translateY(-200%)}.skip-link:focus{transform:none;outline:3px solid #5cc8f0;outline-offset:2px}#konten:focus{outline:none}</style>
 </head>
   <body>
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <!-- Header & Navigation -->
     <header class="qh qh-fixed header--top">
       <div class="container header-content">
@@ -1703,13 +1708,14 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         </div>
       </div>
     </header>
+<main>
 
     <section class="qp-hero">
       <div class="qp-hero__bg" style="background-image: url('../assets/photos/section/roadshow-pontianak.jpg');"></div>
       <div class="qp-hero__overlay"></div>
       <div class="qp-hero__content">
         <div class="qp-crumb"><a href="../index.html">Beranda</a><i class="ph-bold ph-caret-right" aria-hidden="true"></i><span>Kabar</span></div>
-        <h1 class="qp-hero__title">Kabar <span>&amp; Liputan</span></h1>
+        <h1 id="konten" tabindex="-1" class="qp-hero__title">Kabar <span>&amp; Liputan</span></h1>
         <p class="qp-hero__lead">Update kegiatan, liputan media, dan video tutorial dari pusat pelatihan teknisi smartphone LPK Quantum di Semarang.</p>
         <div class="qp-hero__actions">
           <a href="#news-list" class="qp-hero__btn qp-hero__btn--primary">Mulai Membaca <i class="ph-bold ph-arrow-down"></i></a>
@@ -1734,7 +1740,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
           <div class="news-item visible" data-category="kegiatan">
     <div class="news-image">
         <a href="https://www.facebook.com/share/p/1Don3JEgJG/" target="_blank">
-            <img
+            <img width="1280" height="1600"
             src="../assets/photos/section/berita-booth-babon-titan.jpeg"
             alt="Booth Babon & Titan"
             loading="lazy"
@@ -1760,7 +1766,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
            <div class="news-item visible" data-category="kegiatan">
     <div class="news-image">
         <a href="https://www.youtube.com/shorts/U6zSodjr_OQ?si=emDmhk4fKwCeCgVC" target="_blank">
-            <img
+            <img width="1600" height="709"
             src="../assets/photos/section/berita-digitalways.jpeg"
             alt="Digitalways Store Semarang Resmi Hadir"
             loading="lazy"
@@ -1804,7 +1810,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
           <div class="news-item visible" data-category="kegiatan">
     <div class="news-image">
         <a href="https://www.instagram.com/p/DbpLLVmE0ex/" target="_blank">
-            <img
+            <img width="1600" height="800"
             src="../assets/photos/section/opening-digitalways-store.jpeg"
             alt="opening digitalways store"
             loading="lazy"
@@ -1844,7 +1850,7 @@ DigitalWays Store — Opening Soon!
         <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
                 <a href="https://vbatponsel.com/" target="_blank">
-                    <img
+                    <img width="1600" height="699"
                     src="../assets/photos/section/berita-perkenalan-vbatponsel.jpeg"
                     alt="VBAT Ponsel"
                     loading="lazy"
@@ -1884,7 +1890,7 @@ DigitalWays Store — Opening Soon!
           <div class="news-item visible" data-category="kegiatan">
     <div class="news-image">
         
-            <img
+            <img width="1600" height="700"
             src="../assets/photos/section/berita-vbatponsel.jpeg"
             alt="VBAT Ponsel"
             loading="lazy"
@@ -1931,7 +1937,7 @@ DigitalWays Store — Opening Soon!
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://santrindalan.id/lpk-quantum-bekali-ketrampilan-tuna-daksa-jadi-teknisi-hp-profesional/" target="_blank">
-              <img
+              <img width="448" height="252"
                 src="../assets/photos/section/berita0disabilitas-santriandalan.jpg"
                 alt="Santri Andalan News"
                 loading="lazy"
@@ -2015,7 +2021,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://semarangnews.id/2026/06/26/lpk-quantum-kembali-latih-penyandang-disabilitas-jadi-teknisi-hp-siapkan-modal-usaha-hingga-magang/?amp=1" target="_blank">
-              <img
+              <img width="1024" height="576"
                 src="../assets/photos/section/pelatihan1-disabilitas-semarangnews.jpeg"
                 alt="Berita Semarang News"
                 loading="lazy"
@@ -2075,7 +2081,7 @@ Melalui program ini, LPK Quantum Telecommunication berharap semakin banyak penya
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://beritajateng.tv/penyandang-disabilitas-di-semarang-dapat-pelatihan-servis-hp-gratis-langsung-dibekali-modal-usaha/" target="_blank">
-              <img
+              <img width="837" height="610"
                 src="../assets/photos/section/berita-disabilitas-beritajateng.jpeg"
                 alt="Berita Jateng"
                 loading="lazy"
@@ -2143,7 +2149,7 @@ Melalui program ini, LPK Quantum berharap semakin banyak penyandang disabilitas 
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://www.suaramerdeka.com/semarang-raya/0417281157/tuna-daksa-dilatih-jadi-teknisi-hp-profesional-siap-buka-usaha-mandiri?page=3" target="_blank">
-              <img
+              <img width="1200" height="676"
                 src="../assets/photos/section/tuna-daksa-berita.webp"
                 alt="iNews Joglo Semar"
                 loading="lazy"
@@ -2229,7 +2235,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://joglosemar.inews.id/read/698376/penyandang-disabilitas-di-semarang-dilatih-jadi-teknisi-hp-siap-naik-kelas-ke-servis-iphone" target="_blank">
-              <img
+              <img width="600" height="337"
                 src="../assets/photos/section/berita-inews.jpg"
                 alt="iNews Joglo Semar"
                 loading="lazy"
@@ -2290,7 +2296,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
            <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               <a href="https://www.youtube.com/live/uF4co6GxVYY?si=x1rH_F_D22JXsC5y" target="_blank">
-              <img
+              <img width="1920" height="1007"
                 src="../assets/photos/section/pelatihan-dsabilitas-semarang.jpeg"
                 alt="Materi Belajar youtube"
                 loading="lazy"
@@ -2352,7 +2358,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
            <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               
-              <img
+              <img width="1448" height="1086"
                 src="../assets/photos/section/bali-service-solution.jpeg"
                 alt="Berita Youtube"
                 loading="lazy"
@@ -2419,7 +2425,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
         <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
                 <a href="detail-roadshow-pontianak.html" target="_blank">
-                    <img
+                    <img width="1920" height="1440"
                     src="../assets/photos/section/roadshow-pontianak.jpg"
                     alt="Roadshow Pontianak"
                     loading="lazy"
@@ -2453,7 +2459,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               
-              <img
+              <img width="1600" height="1130"
                 src="../assets/photos/section/pelatihan-disabilitas.jpeg"
                 alt="Berita Youtube"
                 loading="lazy"
@@ -2476,7 +2482,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               
-              <img
+              <img width="1600" height="1130"
                 src="../assets/photos/section/roadshow-tespoin-bandung.jpeg"
                 alt="Berita Youtube"
                 loading="lazy"
@@ -2515,7 +2521,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               
-              <img
+              <img width="1536" height="1024"
                 src="../assets/photos/section/berita-teknisi-goprofesional.jpeg"
                 alt="Berita Youtube"
                 loading="lazy"
@@ -2564,7 +2570,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               
-              <img
+              <img width="1600" height="929"
                 src="../assets/photos/section/braderparts-2.jpeg"
                 alt="Berita Youtube"
                 loading="lazy"
@@ -2593,7 +2599,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               
-              <img
+              <img width="1536" height="1024"
                 src="../assets/photos/section/braderpart-new.webp"
                 alt="Berita Youtube"
                 loading="lazy"
@@ -2619,7 +2625,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="kegiatan">
             <div class="news-image">
               <a href="https://www.youtube.com/watch?v=tuWjXHXEiZg" target="_blank">
-              <img
+              <img width="1600" height="1131"
                 src="../assets/photos/section/berita-atpj-championship2026.webp"
                 alt="Berita Youtube"
                 loading="lazy"
@@ -2915,7 +2921,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://www.digtara.com/berita/210094/keterbatasan-fisik-bukan-penghalang-lpk-quantum-telecommunication-persembahkan-pelatihan-teknisi-handphone-gratis-bagi-penyandang-disabilitas/" target="_blank">
-              <img
+              <img width="800" height="465"
                 src="../assets/photos/section/berita7.jpeg"
                 alt="Digtara"
                 loading="lazy"
@@ -3019,7 +3025,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://jateng.pikiran-rakyat.com/jawa-tengah/pr-3739870364/pelatihan-teknisi-handphone-gratis-untuk-disabilitas-digelar-di-semarang-dorong-kemandirian-ekonomi?page=all" target="_blank">
-              <img
+              <img width="720" height="405"
                 src="../assets/photos/section/berita5.jpeg"
                 alt="Jateng Pikiran Rakyat"
                 loading="lazy"
@@ -3045,7 +3051,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://beritajateng.tv/lpk-quantum-telecommunication-buka-pelatihan-gratis-teknisi-hp-untuk-disabilitas/" target="_blank">
-              <img
+              <img width="1280" height="746"
                 src="../assets/photos/section/berita6.jpeg"
                 alt="Berita Jateng TV"
                 loading="lazy"
@@ -3071,7 +3077,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://www.suaramerdeka.com/ekonomi/0416430662/merakit-harapan-dari-ponsel-rusak-jalan-baru-kemandirian-disabilitas-di-semarang" target="_blank">
-              <img
+              <img width="750" height="500"
                 src="../assets/photos/section/berita4.jpg"
                 alt="Suara Merdeka"
                 loading="lazy"
@@ -3725,7 +3731,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://www.suaramerdeka.com/ekonomi/049761409/tekan-potensi-pengangguran-di-kota-semarang-yang-tinggi-belasan-orang-dibekali-ketrampilan-teknis" target="_blank">
-              <img
+              <img width="611" height="365"
                 src="../assets/photos/section/berita2.jpg"
                 alt="Berita Suara Merdeka"
                 loading="lazy"
@@ -3754,7 +3760,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://metrotimes.news/cetak-pengusaha-muda-mandiri-lpk-quantum-communication-gandeng-bamuis-bni-gelar-pelatihan-teknisi-smartphone/" target="_blank">
-              <img
+              <img width="1392" height="1044"
                 src="../assets/photos/section/berita1.jpg"
                 alt="Metro Times"
                 loading="lazy"
@@ -3783,7 +3789,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
           <div class="news-item visible" data-category="liputan">
             <div class="news-image">
               <a href="https://www.ayosemarang.com/semarang-raya/pr-77784910/30-Mantan-Pecandu-Narkoba-Dapat-Pelatihan-Reparasi-HP">
-              <img
+              <img width="750" height="500"
                 src="../assets/photos/section/berita3.jpg"
                 alt="Berita Suara Merdeka"
                 loading="lazy"
@@ -3853,6 +3859,7 @@ Selanjutnya mampu membuktikan bahwa keterbatasan fisik bukan penghalang untuk be
 </section>
 
     <!-- Footer -->
+</main>
     <footer class="qf">
       <div class="qf-wrap">
         <div class="qf-cta">

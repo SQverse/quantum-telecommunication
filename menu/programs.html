@@ -31,10 +31,6 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-        <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
     <style>
       /* Variabel Warna untuk Light dan Dark Mode - DISESUAIKAN */
       :root {
@@ -2312,13 +2308,15 @@
 .materi-item.active .materi-icon-box { background: #16a5e4; color: white; }
 
 .materi-panel {
-  max-height: 0;
+  interpolate-size: allow-keywords;
+  block-size: 0;
   overflow: hidden;
-  transition: max-height 0.5s ease-out;
+  transition: block-size 0.5s ease-out;
   background: #fcfcfc;
 }
 
-.materi-item.active .materi-panel { max-height: 1000px; }
+.materi-item.active .materi-panel { block-size: auto; }
+@media (prefers-reduced-motion: reduce) { .materi-panel { transition: none; } }
 
 .materi-list {
   padding: 10px 30px 30px 85px; /* Sesuaikan jarak dengan icon di atasnya */
@@ -3186,7 +3184,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 /* Aksen cyan versi terang untuk teks di atas latar gelap */
 [class*="hero"] .text-orange,.cta-title span,.cta-main-title span,.cta-main-title .text-orange{color:#5cc8f0!important;-webkit-text-fill-color:#5cc8f0!important}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style id="qp-style">
 /* ===== Hero foto halaman (navbar transparan di atasnya), identik di semua halaman yang memakainya ===== */
 .qp-hero{position:relative;min-height:72vh;min-height:72svh;display:flex;align-items:center;justify-content:center;overflow:hidden!important;color:#fff;text-align:center;padding:0!important;margin:0;opacity:1!important;transform:none!important}
@@ -3195,9 +3193,12 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 .qp-hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,50,.6) 0%,rgba(10,25,50,.68) 55%,rgba(10,25,50,.9) 100%)}
 .qp-hero__content{position:relative;z-index:2;width:100%;max-width:880px;padding:130px 24px 80px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
 .qp-hero__content>*{opacity:0;animation:qpFadeUp .9s ease forwards}
+@supports (animation-delay: calc(sibling-index() * 0.1s)) { .qp-hero__content > * { animation-delay: calc((sibling-index() - 1) * .15s); } }
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
 .qp-hero__content>*:nth-child(2){animation-delay:.15s}
 .qp-hero__content>*:nth-child(3){animation-delay:.3s}
 .qp-hero__content>*:nth-child(4){animation-delay:.45s}
+}
 @keyframes qpFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .qp-crumb{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(5,20,45,.25);font:600 13px/1.3 "Poppins",sans-serif;letter-spacing:.3px;color:#fff}
 .qp-crumb a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s ease}
@@ -3493,8 +3494,10 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
   .hq-cta-btn { padding: 15px 12px; font-size: .95rem; white-space: nowrap; gap: 8px; }
 }
 </style>
+<style id="qa-style">:where(img){height:auto}.skip-link{position:fixed;top:12px;left:12px;z-index:10000;padding:10px 18px;border-radius:10px;background:#1a3c6e;color:#fff;font:600 14px/1.2 "Poppins",sans-serif;text-decoration:none;transform:translateY(-200%)}.skip-link:focus{transform:none;outline:3px solid #5cc8f0;outline-offset:2px}#konten:focus{outline:none}</style>
 </head> 
   <body>
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <header class="qh qh-fixed header--top">
       <div class="container header-content">
         <div class="logo">
@@ -3529,6 +3532,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         </div>
       </div>
     </header>
+<main>
 
     <!-- ===== HERO PROGRAM ===== -->
     <section class="qp-hero">
@@ -3536,7 +3540,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
       <div class="qp-hero__overlay"></div>
       <div class="qp-hero__content">
         <div class="qp-crumb"><a href="../index.html">Beranda</a><i class="ph-bold ph-caret-right" aria-hidden="true"></i><span>Program</span></div>
-        <h1 class="qp-hero__title">Ubah Skill Jadi <span>Penghasilan</span></h1>
+        <h1 id="konten" tabindex="-1" class="qp-hero__title">Ubah Skill Jadi <span>Penghasilan</span></h1>
         <p class="qp-hero__lead">Kurikulum berbasis industri yang dirancang khusus untuk mencetak teknisi profesional. Dari dasar hingga tingkat ahli, untuk Android dan iPhone.</p>
         <div class="qp-hero__actions">
           <a href="#pilihan-kelas" class="qp-hero__btn qp-hero__btn--primary">Lihat Pilihan Kelas <i class="ph-bold ph-arrow-down"></i></a>
@@ -3601,7 +3605,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         <ol class="pg-path">
           <li class="pg-path__card">
             <div class="pg-path__img">
-              <img src="../assets/photos/alumni-page/2024/Agustus 2024/agustus1.jpeg" alt="Suasana belajar di LPK Quantum" loading="lazy">
+              <img width="1280" height="853" src="../assets/photos/alumni-page/2024/Agustus 2024/agustus1.jpeg" alt="Suasana belajar di LPK Quantum" loading="lazy">
               <span class="pg-path__num">1</span>
             </div>
             <div class="pg-path__body">
@@ -3611,7 +3615,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
           </li>
           <li class="pg-path__card">
             <div class="pg-path__img">
-              <img src="../assets/photos/CTA/hero12.jpeg" alt="Ruang praktik LPK Quantum" loading="lazy">
+              <img width="1280" height="720" src="../assets/photos/CTA/hero12.jpeg" alt="Ruang praktik LPK Quantum" loading="lazy">
               <span class="pg-path__num">2</span>
             </div>
             <div class="pg-path__body">
@@ -3621,7 +3625,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
           </li>
           <li class="pg-path__card">
             <div class="pg-path__img">
-              <img src="../assets/photos/CTA/hero1.jpg" alt="Pendampingan instruktur LPK Quantum" loading="lazy">
+              <img width="1920" height="1080" src="../assets/photos/CTA/hero1.jpg" alt="Pendampingan instruktur LPK Quantum" loading="lazy">
               <span class="pg-path__num">3</span>
             </div>
             <div class="pg-path__body">
@@ -3937,7 +3941,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
         <div class="pg-modes">
           <article class="pg-mode">
-            <div class="pg-mode__img"><img src="../assets/photos/alumni-page/2024/Agustus 2024/agustus1.jpeg" alt="Kelas offline LPK Quantum" loading="lazy"><span><i class="ph-bold ph-users-three"></i> Offline</span></div>
+            <div class="pg-mode__img"><img width="1280" height="853" src="../assets/photos/alumni-page/2024/Agustus 2024/agustus1.jpeg" alt="Kelas offline LPK Quantum" loading="lazy"><span><i class="ph-bold ph-users-three"></i> Offline</span></div>
             <div class="pg-mode__body">
               <h3>Tatap Muka &amp; Praktik Langsung</h3>
               <ul>
@@ -3949,7 +3953,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
             </div>
           </article>
           <article class="pg-mode">
-            <div class="pg-mode__img"><img src="../assets/photos/CTA/hero12.jpeg" alt="Kelas online LPK Quantum" loading="lazy"><span><i class="ph-bold ph-video-camera"></i> Online</span></div>
+            <div class="pg-mode__img"><img width="1280" height="720" src="../assets/photos/CTA/hero12.jpeg" alt="Kelas online LPK Quantum" loading="lazy"><span><i class="ph-bold ph-video-camera"></i> Online</span></div>
             <div class="pg-mode__body">
               <h3>Live Session dari Rumah</h3>
               <ul>
@@ -3961,7 +3965,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
             </div>
           </article>
           <article class="pg-mode">
-            <div class="pg-mode__img"><img src="../assets/photos/CTA/hero1.jpg" alt="Kelas private LPK Quantum" loading="lazy"><span><i class="ph-bold ph-chalkboard-teacher"></i> Private</span></div>
+            <div class="pg-mode__img"><img width="1920" height="1080" src="../assets/photos/CTA/hero1.jpg" alt="Kelas private LPK Quantum" loading="lazy"><span><i class="ph-bold ph-chalkboard-teacher"></i> Private</span></div>
             <div class="pg-mode__body">
               <h3>Mentoring One-on-One</h3>
               <ul>
@@ -3981,7 +3985,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
       <div class="container">
         <div class="hq-why">
           <div class="hq-why__img">
-            <img src="../assets/photos/gallery/dokumentasi-2024.jpg" alt="Dokumentasi kegiatan LPK Quantum" loading="lazy">
+            <img width="2048" height="1365" src="../assets/photos/gallery/dokumentasi-2024.jpg" alt="Dokumentasi kegiatan LPK Quantum" loading="lazy">
           </div>
           <div>
             <div class="hq-head hq-head--left">
@@ -4045,6 +4049,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
       </div>
     </section>
 
+</main>
     <footer class="qf">
       <div class="qf-wrap">
         <div class="qf-cta">

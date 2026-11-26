@@ -30,11 +30,7 @@
       href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
-        <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
-    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10.3.1/swiper-bundle.min.css" integrity="sha384-WDy11dc+3v52BOTt9WHuWenX6bjqGVBwYrU4XtgPIrneMtg1bXhpmWEZECSNrasO" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <style>
       /* CSS yang sama seperti sebelumnya */
       :root {
@@ -1416,7 +1412,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 /* Aksen cyan versi terang untuk teks di atas latar gelap */
 [class*="hero"] .text-orange,.cta-title span,.cta-main-title span,.cta-main-title .text-orange{color:#5cc8f0!important;-webkit-text-fill-color:#5cc8f0!important}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous" referrerpolicy="no-referrer">
   <style id="qp-style">
 /* ===== Hero foto halaman (navbar transparan di atasnya), identik di semua halaman yang memakainya ===== */
 .qp-hero{position:relative;min-height:72vh;min-height:72svh;display:flex;align-items:center;justify-content:center;overflow:hidden!important;color:#fff;text-align:center;padding:0!important;margin:0;opacity:1!important;transform:none!important}
@@ -1425,9 +1421,12 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 .qp-hero__overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,25,50,.6) 0%,rgba(10,25,50,.68) 55%,rgba(10,25,50,.9) 100%)}
 .qp-hero__content{position:relative;z-index:2;width:100%;max-width:880px;padding:130px 24px 80px;display:flex;flex-direction:column;align-items:center;box-sizing:border-box}
 .qp-hero__content>*{opacity:0;animation:qpFadeUp .9s ease forwards}
+@supports (animation-delay: calc(sibling-index() * 0.1s)) { .qp-hero__content > * { animation-delay: calc((sibling-index() - 1) * .15s); } }
+@supports not (animation-delay: calc(sibling-index() * 0.1s)) {
 .qp-hero__content>*:nth-child(2){animation-delay:.15s}
 .qp-hero__content>*:nth-child(3){animation-delay:.3s}
 .qp-hero__content>*:nth-child(4){animation-delay:.45s}
+}
 @keyframes qpFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .qp-crumb{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(5,20,45,.25);font:600 13px/1.3 "Poppins",sans-serif;letter-spacing:.3px;color:#fff}
 .qp-crumb a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s ease}
@@ -1449,8 +1448,10 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 }
 @media (prefers-reduced-motion:reduce){.qp-hero__bg,.qp-hero__content>*{animation:none;opacity:1;transform:none}}
 </style>
+<style id="qa-style">:where(img){height:auto}.skip-link{position:fixed;top:12px;left:12px;z-index:10000;padding:10px 18px;border-radius:10px;background:#1a3c6e;color:#fff;font:600 14px/1.2 "Poppins",sans-serif;text-decoration:none;transform:translateY(-200%)}.skip-link:focus{transform:none;outline:3px solid #5cc8f0;outline-offset:2px}#konten:focus{outline:none}</style>
 </head>
   <body>
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <!-- Header & Navigation -->
     <header class="qh qh-fixed header--top">
       <div class="container header-content">
@@ -1486,13 +1487,14 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         </div>
       </div>
     </header>
+<main>
 
     <section class="qp-hero">
       <div class="qp-hero__bg" style="background-image: url('../assets/photos/alumni-page/2024/Desember 2024/desember242.jpeg');"></div>
       <div class="qp-hero__overlay"></div>
       <div class="qp-hero__content">
         <div class="qp-crumb"><a href="../index.html">Beranda</a><i class="ph-bold ph-caret-right" aria-hidden="true"></i><span>Cerita Alumni</span></div>
-        <h1 class="qp-hero__title">Cerita <span>Alumni</span></h1>
+        <h1 id="konten" tabindex="-1" class="qp-hero__title">Cerita <span>Alumni</span></h1>
         <p class="qp-hero__lead">Dengarkan langsung perjalanan mereka: dari belajar di LPK Quantum sampai bekerja di service center atau membuka konter sendiri.</p>
         <div class="qp-hero__actions">
           <a href="#cerita" class="qp-hero__btn qp-hero__btn--primary">Tonton Kisahnya <i class="ph-bold ph-arrow-down"></i></a>
@@ -1515,7 +1517,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         <div class="swiper-slide">
           <div class="video-card">
             <div class="video-container">
-              <iframe src="https://www.youtube.com/embed/iu6lvrXriNo" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/iu6lvrXriNo" title="Video kisah alumni: Dulu Menganggur, Kini Teknisi iPhone" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="video-info">
               <span class="badge-success-tag">Success Story</span>
@@ -1528,7 +1530,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         <div class="swiper-slide">
           <div class="video-card">
             <div class="video-container">
-              <iframe src="https://www.youtube.com/embed/7DsbZUgp2Ao" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/7DsbZUgp2Ao" title="Video testimoni: Dengar Langsung dari Peserta" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="video-info">
               <span class="badge-success-tag">Testimoni Pelatihan</span>
@@ -1541,7 +1543,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         <div class="swiper-slide">
           <div class="video-card">
             <div class="video-container">
-              <iframe src="https://www.youtube.com/embed/UmTkRTxZJZg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+              <iframe src="https://www.youtube.com/embed/UmTkRTxZJZg" title="Video suasana kursus teknisi di LPK Quantum" loading="lazy" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
             </div>
             <div class="video-info">
               <span class="badge-success-tag">Vibe Belajar</span>
@@ -1571,7 +1573,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
           <div class="success-card">
             <div class="card-glass-blur"></div>
             <div class="alumni-photo">
-              <img src="../assets/photos/alumni/alumni1.JPG" alt="Alumni Sukses" onerror="this.src='https://via.placeholder.com/150'">
+              <img width="1920" height="1080" src="../assets/photos/alumni/alumni1.JPG" alt="Alumni Sukses" onerror="this.src='https://via.placeholder.com/150'">
               <div class="badge-status">Owner Cell</div>
             </div>
             <div class="alumni-info">
@@ -1588,7 +1590,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
           <div class="success-card">
             <div class="card-glass-blur"></div>
             <div class="alumni-photo">
-              <img src="../assets/photos/alumni/alumni2.JPG" alt="Alumni Sukses" onerror="this.src='https://via.placeholder.com/150'">
+              <img width="1920" height="962" src="../assets/photos/alumni/alumni2.JPG" alt="Alumni Sukses" onerror="this.src='https://via.placeholder.com/150'">
               <div class="badge-status">Senior Technician</div>
             </div>
             <div class="alumni-info">
@@ -1689,6 +1691,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     </section>
 
     <!-- Footer -->
+</main>
     <footer class="qf">
       <div class="qf-wrap">
         <div class="qf-cta">
@@ -1775,7 +1778,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     <a href="#" class="back-to-top">
       <i class="ph-bold ph-arrow-up"></i>
     </a>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10.3.1/swiper-bundle.min.js" integrity="sha384-UpSTlZpLDzenAXs6CRRa5gU7uk1xaEJy+7uIz+c0niFDR3yuAlqzV7w0SgZhmEX3" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
     <script>
       // Data Alumni (bisa diganti dengan data JSON dari server jika diperlukan)
@@ -3387,7 +3390,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 
       // Generate year cards from alumniData
       function generateYearCards() {
-        yearsGrid.innerHTML = "";
+        yearsGrid.replaceChildren();
 
         Object.keys(alumniData)
           .sort((a, b) => b - a)
@@ -3548,7 +3551,7 @@ if (themeToggle) {
         detailTitle.textContent = `Kegiatan Alumni ${year}`;
 
         // Generate activity cards
-        activitiesTimeline.innerHTML = "";
+        activitiesTimeline.replaceChildren();
         const activities = alumniData[year].activities;
 
         Object.keys(activities).forEach((month) => {
@@ -3603,7 +3606,7 @@ if (themeToggle) {
         galleryTitle.textContent = `Galeri ${activity.title}`;
 
         // Generate gallery items
-        galleryGrid.innerHTML = "";
+        galleryGrid.replaceChildren();
         activity.images.forEach((image, index) => {
           const galleryItem = document.createElement("div");
           galleryItem.className = "gallery-item";

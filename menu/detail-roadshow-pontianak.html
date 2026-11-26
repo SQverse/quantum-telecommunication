@@ -436,9 +436,11 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 /* Aksen cyan versi terang untuk teks di atas latar gelap */
 [class*="hero"] .text-orange,.cta-title span,.cta-main-title span,.cta-main-title .text-orange{color:#5cc8f0!important;-webkit-text-fill-color:#5cc8f0!important}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
-  </head>
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <style id="qa-style">:where(img){height:auto}.skip-link{position:fixed;top:12px;left:12px;z-index:10000;padding:10px 18px;border-radius:10px;background:#1a3c6e;color:#fff;font:600 14px/1.2 "Poppins",sans-serif;text-decoration:none;transform:translateY(-200%)}.skip-link:focus{transform:none;outline:3px solid #5cc8f0;outline-offset:2px}#konten:focus{outline:none}</style>
+</head>
   <body>
+<a class="skip-link" href="#konten">Lewati ke konten utama</a>
     <!-- HEADER -->
     <header class="qh qh-fixed header--top">
       <div class="container header-content">
@@ -474,12 +476,13 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         </div>
       </div>
     </header>
+<main>
 
     <!-- HERO SECTION -->
     <section class="news-hero">
       <div class="container">
         <span class="news-badge">Kegiatan Roadshow</span>
-        <h1 class="news-title">Roadshow Quantum Telecommunication Kembali Hadir di Pontianak, Hadirkan Kelas iPhone Pertama dan Dukungan Industri yang Lebih Lengkap</h1>
+        <h1 id="konten" tabindex="-1" class="news-title">Roadshow Quantum Telecommunication Kembali Hadir di Pontianak, Hadirkan Kelas iPhone Pertama dan Dukungan Industri yang Lebih Lengkap</h1>
         <div class="news-meta">
           <span><i class="ph-bold ph-calendar-blank"></i> 13 Juni 2026</span>
           <span><i class="ph-bold ph-user"></i> Tim Jurnalis Quantum</span>
@@ -493,7 +496,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         
         <!-- FOTO UTAMA -->
         <div class="news-main-image">
-          <img src="../assets/photos/section/roadshow-pontianak-banner-utama.webp" alt="Foto Utama Banner Berita">
+          <img width="1920" height="1081" src="../assets/photos/section/roadshow-pontianak-banner-utama.webp" alt="Foto Utama Banner Berita">
           <div class="image-caption">
             Peserta Kelas Android bersama instruktur dan tim penyelenggara dalam Roadshow Quantum Telecommunication di Pontianak.
           </div>
@@ -506,7 +509,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
             Sejak hari pertama pelaksanaan, peserta dari berbagai daerah di Kalimantan Barat memadati lokasi pelatihan di Hotel Merpati Pontianak. Antusiasme ini menunjukkan tingginya minat masyarakat untuk memiliki keterampilan yang dapat langsung digunakan untuk bekerja maupun membangun usaha mandiri.
           </p>
           <div class="news-section-image">
-            <img src="../assets/photos/section/roadshow-pontianak-suasana-kelas.webp" alt="Suasana Kelas">
+            <img width="1920" height="1081" src="../assets/photos/section/roadshow-pontianak-suasana-kelas.webp" alt="Suasana Kelas">
             <div class="image-caption">
               Peserta mengikuti sesi pembelajaran yang berlangsung selama program pelatihan.
             </div>
@@ -522,7 +525,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
             Berbeda dengan roadshow sebelumnya, tahun ini Quantum Telecommunication menghadirkan Kelas Teknisi iPhone untuk pertama kalinya. Program ini menjadi salah satu yang paling dinantikan karena kebutuhan teknisi iPhone terus meningkat di berbagai daerah.
           </p>
           <div class="news-section-image">
-            <img src="../assets/photos/section/roadshow-pontianak-kelas-iphone.png" alt="Foto Praktik iPhone dan Android">
+            <img width="900" height="955" src="../assets/photos/section/roadshow-pontianak-kelas-iphone.png" alt="Foto Praktik iPhone dan Android">
             <div class="image-caption">
               Keterangan Foto: Peserta mengikuti sesi praktik perbaikan perangkat iPhone menggunakan metode dan alat yang digunakan oleh teknisi profesional.
             </div>
@@ -538,7 +541,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
             Salah satu keunggulan roadshow tahun ini adalah dukungan langsung dari sponsor utama, Brader Parts. Untuk pertama kalinya, berbagai alat praktik yang digunakan selama pelatihan disediakan langsung untuk peserta. Mulai dari microscope, solder station, blower hot air, power supply, solder wick, flux, ragum PCB, hingga berbagai tools teknisi profesional lainnya digunakan selama proses pembelajaran berlangsung.
           </p>
           <div class="news-section-image">
-            <img src="../assets/photos/section/roadshow-pontianak-braderparts1.png" alt="Foto Tools dan Praktik">
+            <img width="899" height="985" src="../assets/photos/section/roadshow-pontianak-braderparts1.png" alt="Foto Tools dan Praktik">
             <div class="image-caption">
               Peralatan praktik yang didukung langsung oleh Brader Parts digunakan peserta selama pelatihan berlangsung.
             </div>
@@ -554,7 +557,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
             Selain mendukung kegiatan praktik, Brader Parts juga menghadirkan berbagai produk tools dan sparepart secara langsung di lokasi pelatihan. Peserta dapat mencoba, berkonsultasi, dan membeli berbagai kebutuhan teknisi dengan harga khusus serta promo yang hanya tersedia selama kegiatan berlangsung.
           </p>
           <div class="news-section-image">
-            <img src="../assets/photos/section/roadshow-pontianak-braderparts2.png" alt="Foto Booth Sponsor">
+            <img width="900" height="1090" src="../assets/photos/section/roadshow-pontianak-braderparts2.png" alt="Foto Booth Sponsor">
             <div class="image-caption">
               Peserta mengunjungi area display Brader Parts untuk melihat berbagai tools dan perlengkapan teknisi yang tersedia selama acara.
             </div>
@@ -570,7 +573,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
             Roadshow ditutup dengan sesi foto bersama serta pembagian sertifikat kepada peserta yang telah mengikuti pelatihan. Momen ini menjadi simbol lahirnya calon-calon teknisi baru yang siap berkarier dan membuka usaha di bidang servis handphone.
           </p>
           <div class="news-section-image">
-            <img src="../assets/photos/section/roadshow-pontianak-foto-bersama.webp" alt="Foto Penutupan">
+            <img width="1920" height="1081" src="../assets/photos/section/roadshow-pontianak-foto-bersama.webp" alt="Foto Penutupan">
             <div class="image-caption">
               Peserta berfoto bersama setelah menyelesaikan rangkaian pelatihan Android dan iPhone di Pontianak.
             </div>
@@ -589,6 +592,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     </div>
 
     <!-- FOOTER -->
+</main>
     <footer class="qf">
       <div class="qf-wrap">
         <div class="qf-cta">
