@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<!-- Google tag (Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z"></script>
+<!-- Google tag (Analytics), dimuat setelah halaman selesai agar tidak memperlambat tampilan -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  addEventListener('load', function () {
+    (window.requestIdleCallback || setTimeout)(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z';
+      document.head.appendChild(s);
+    });
+  });
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">

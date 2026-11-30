@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<!-- Google tag (Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z"></script>
+<!-- Google tag (Analytics), dimuat setelah halaman selesai agar tidak memperlambat tampilan -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  addEventListener('load', function () {
+    (window.requestIdleCallback || setTimeout)(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z';
+      document.head.appendChild(s);
+    });
+  });
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -2486,6 +2493,8 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 .ab-hero__content > *:nth-child(3) { animation-delay: .3s; }
 .ab-hero__content > *:nth-child(4) { animation-delay: .45s; }
 }
+.ab-hero__content > .ab-hero__title { opacity: 1; animation-name: abRiseUp; }
+@keyframes abRiseUp { from { transform: translateY(24px); } to { transform: none; } }
 @keyframes abFadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .ab-hero__eyebrow {
   display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 10px; margin-bottom: 20px;

@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
   <head>
-<!-- Google tag (Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z"></script>
+<!-- Google tag (Analytics), dimuat setelah halaman selesai agar tidak memperlambat tampilan -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  addEventListener('load', function () {
+    (window.requestIdleCallback || setTimeout)(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z';
+      document.head.appendChild(s);
+    });
+  });
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1249,6 +1256,8 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 .qp-hero__content>*:nth-child(3){animation-delay:.3s}
 .qp-hero__content>*:nth-child(4){animation-delay:.45s}
 }
+.qp-hero__content>.qp-hero__title{opacity:1;animation-name:qpRiseUp}
+@keyframes qpRiseUp{from{transform:translateY(24px)}to{transform:none}}
 @keyframes qpFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 .qp-crumb{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin:0 0 20px;padding:8px 18px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(5,20,45,.25);font:600 13px/1.3 "Poppins",sans-serif;letter-spacing:.3px;color:#fff}
 .qp-crumb a{color:rgba(255,255,255,.78);text-decoration:none;transition:color .2s ease}

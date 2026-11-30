@@ -1,12 +1,19 @@
 <!DOCTYPE html>
 <html lang="id">
   <head>
-<!-- Google tag (Analytics) -->
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z"></script>
+<!-- Google tag (Analytics), dimuat setelah halaman selesai agar tidak memperlambat tampilan -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  addEventListener('load', function () {
+    (window.requestIdleCallback || setTimeout)(function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z';
+      document.head.appendChild(s);
+    });
+  });
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +21,6 @@
     <meta name="description" content="Pelatihan teknisi HP di Semarang sejak 2008. Kelas tatap muka 10 hari atau online 25 pertemuan live, dari nol sampai siap buka servis. 5.000+ alumni." />
     <title>Kursus Teknisi HP Semarang - LPK Quantum Telecommunication</title>
     <link rel="canonical" href="https://quantumtelecom.id/" />
-    <link rel="preload" as="image" href="assets/photos/CTA/hero1.jpg" fetchpriority="high" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="LPK Quantum Telecommunication" />
     <meta property="og:title" content="Kursus Teknisi HP Semarang - LPK Quantum Telecommunication" />
@@ -55,19 +61,22 @@
     <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192x192.png" />
     <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /> 
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Open+Sans:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&family=Roboto+Condensed:wght@700&display=swap" rel="stylesheet">
-        <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" integrity="sha384-Gu3KVV2H9d+yA4QDpVB7VcOyhJlAVrcXd0thEjr4KznfaFPLe0xQJyonVxONa4ZC" crossorigin="anonymous" referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preload" as="font" type="font/woff2" href="assets/fonts/montserrat-latin.woff2" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.css" integrity="sha384-gAPqlBuTCdtVcYt9ocMOYWrnBZ4XSL6q+4eXqwNycOr4iFczhNKtnYhF3NEXJM51" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'" />
     <style>
+/* Font di-host sendiri (subset latin, lisensi OFL) agar tidak menunggu server Google */
+@font-face { font-family: 'Open Sans'; font-style: normal; font-weight: 400 700; font-display: swap; src: url('assets/fonts/open-sans-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 400; font-display: swap; src: url('assets/fonts/poppins-400-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 500; font-display: swap; src: url('assets/fonts/poppins-500-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 600; font-display: swap; src: url('assets/fonts/poppins-600-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/poppins-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Poppins'; font-style: normal; font-weight: 800; font-display: swap; src: url('assets/fonts/poppins-800-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Roboto Condensed'; font-style: normal; font-weight: 700; font-display: swap; src: url('assets/fonts/roboto-condensed-700-latin.woff2') format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+/* Montserrat (judul hero) di-host sendiri + preload: tampil lebih cepat (LCP) */
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 700 800; font-display: swap;
+  src: url('assets/fonts/montserrat-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
       
       html, body {
         overflow-x: hidden; 
@@ -4002,6 +4011,8 @@
   opacity: 1;      /* jangan ikut animasi fade-in section umum */
   transform: none;
 }
+.hero-full__bg--main { background-image: url('assets/photos/CTA/hero1.webp'); }
+@media (max-width: 768px) { .hero-full__bg--main { background-image: url('assets/photos/CTA/hero1-m.webp'); } }
 .hero-full__bg {
   position: absolute;
   inset: 0;
@@ -4038,6 +4049,8 @@
 .hero-full__content > *:nth-child(5) { animation-delay: 0.6s; }
 .hero-full__content > *:nth-child(6) { animation-delay: 0.75s; }
 }
+.hero-full__content > .hero-full__title { opacity: 1; animation-name: heroRiseUp; }
+@keyframes heroRiseUp { from { transform: translateY(24px); } to { transform: none; } }
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
@@ -4729,7 +4742,6 @@ footer.qf .qf-top:hover{background:#16a5e4;border-color:#16a5e4;transform:transl
   footer.qf .qf-bottom{padding-top:8px;padding-bottom:10px}
 }
 </style>
-<link id="qh-font" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <style id="qh-style">
 /* ===== Navbar v2: putih bersih + efek kaca (sama di semua halaman) ===== */
 header.qh{top:0;left:0;right:auto;width:100%;z-index:1000;margin:0;padding:12px;height:auto;background:transparent;box-shadow:none;border:0;font-family:"Poppins",sans-serif;font-size:16px;line-height:1.6;box-sizing:border-box;transform:none;filter:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:padding .3s ease}
@@ -4813,7 +4825,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 /* Aksen cyan versi terang untuk teks di atas latar gelap */
 [class*="hero"] .text-orange,.cta-title span,.cta-main-title span,.cta-main-title .text-orange{color:#5cc8f0!important;-webkit-text-fill-color:#5cc8f0!important}
 </style>
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css" integrity="sha384-nblAP2mo2pVPyMQZDw9Xy9Cwgs9lowushAYep4w5+Q9kF4Ibf3n0B/gCMVdR+Vqy" crossorigin="anonymous" referrerpolicy="no-referrer" media="print" onload="this.media='all'">
   <style id="qa-style">:where(img){height:auto}.skip-link{position:fixed;top:12px;left:12px;z-index:10000;padding:10px 18px;border-radius:10px;background:#1a3c6e;color:#fff;font:600 14px/1.2 "Poppins",sans-serif;text-decoration:none;transform:translateY(-200%)}.skip-link:focus{transform:none;outline:3px solid #5cc8f0;outline-offset:2px}#konten:focus{outline:none}</style>
 </head>
   <body>
@@ -4855,7 +4867,7 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
 <main>
 
 <section id="home" class="hero-full">
-  <div class="hero-full__bg" style="background-image: url('assets/photos/CTA/hero1.jpg');"></div>
+  <div class="hero-full__bg hero-full__bg--main"></div>
   <div class="hero-full__overlay"></div>
 
   <div class="hero-full__content">
@@ -4900,8 +4912,8 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
   <div class="banner-slider__wrap">
     <div class="swiper banner-slider__swiper">
       <div class="swiper-wrapper">
-        <div class="swiper-slide"><img width="1600" height="862" src="assets/photos/mitra/banner-bplus-hcb.jpg" alt="BPlus x HCB - Original Battery" loading="lazy"></div>
-        <div class="swiper-slide"><img width="1600" height="834" src="assets/photos/mitra/banner-digitalways.jpg" alt="Digital Ways" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1280" height="690" src="assets/photos/mitra/banner-bplus-hcb.jpg" alt="BPlus x HCB - Original Battery" loading="lazy"></div>
+        <div class="swiper-slide"><img width="1280" height="667" src="assets/photos/mitra/banner-digitalways.jpg" alt="Digital Ways" loading="lazy"></div>
         <div class="swiper-slide"><img width="1920" height="1920" src="assets/photos/hero/logo titan.jpg.jpeg" alt="Titan" loading="lazy"></div>
         <div class="swiper-slide"><img width="1080" height="601" src="assets/photos/mitra/banner-braderparts.jpg" alt="BraderParts" loading="lazy"></div>
         <div class="swiper-slide"><img width="1080" height="608" src="assets/photos/mitra/banner-bt-acc.jpg" alt="BT-ACC - Baterai Terbaik untuk Ponsel Anda" loading="lazy"></div>
@@ -5077,9 +5089,9 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
       <h2>Company Profile</h2>
     </div>
 
-    <div class="video-cinema-frame animate__animated animate__zoomIn">
+    <div class="video-cinema-frame">
       <div class="video-wrapper">
-        <iframe
+        <iframe data-yt="Cpdx_JTrg68" srcdoc="<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover}span{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:rgba(255,0,0,.92)}span:after{content:'';position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}a:hover span,a:focus-visible span{background:#ff0000}</style><a href='https://www.youtube.com/watch?v=Cpdx_JTrg68' target='_blank' aria-label='Putar video: Video profil LPK Quantum Telecommunication'><img src='https://i.ytimg.com/vi/Cpdx_JTrg68/hqdefault.jpg' alt=''><span></span></a>"
           src="https://www.youtube.com/embed/Cpdx_JTrg68?si=7FqA6Sj5qyW9u7FU"
           title="Video profil LPK Quantum Telecommunication"
           frameborder="0"
@@ -5158,9 +5170,9 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     </div>
 
     <div class="hq-videos">
-      <div class="hq-video"><iframe src="https://www.youtube.com/embed/iu6lvrXriNo" title="Dulu Menganggur, Kini Teknisi iPhone" loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-      <div class="hq-video"><iframe src="https://www.youtube.com/embed/7DsbZUgp2Ao" title="Testimoni peserta pelatihan LPK Quantum" loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-      <div class="hq-video"><iframe src="https://www.youtube.com/embed/UmTkRTxZJZg" title="Suasana kursus teknisi di LPK Quantum" loading="lazy" frameborder="0" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="hq-video"><iframe data-yt="iu6lvrXriNo" srcdoc="<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover}span{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:rgba(255,0,0,.92)}span:after{content:'';position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}a:hover span,a:focus-visible span{background:#ff0000}</style><a href='https://www.youtube.com/watch?v=iu6lvrXriNo' target='_blank' aria-label='Putar video: Dulu Menganggur, Kini Teknisi iPhone'><img src='https://i.ytimg.com/vi/iu6lvrXriNo/hqdefault.jpg' alt=''><span></span></a>" src="https://www.youtube.com/embed/iu6lvrXriNo" title="Dulu Menganggur, Kini Teknisi iPhone" loading="lazy" frameborder="0" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="hq-video"><iframe data-yt="7DsbZUgp2Ao" srcdoc="<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover}span{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:rgba(255,0,0,.92)}span:after{content:'';position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}a:hover span,a:focus-visible span{background:#ff0000}</style><a href='https://www.youtube.com/watch?v=7DsbZUgp2Ao' target='_blank' aria-label='Putar video: Testimoni peserta pelatihan LPK Quantum'><img src='https://i.ytimg.com/vi/7DsbZUgp2Ao/hqdefault.jpg' alt=''><span></span></a>" src="https://www.youtube.com/embed/7DsbZUgp2Ao" title="Testimoni peserta pelatihan LPK Quantum" loading="lazy" frameborder="0" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <div class="hq-video"><iframe data-yt="UmTkRTxZJZg" srcdoc="<style>html,body{margin:0;height:100%;overflow:hidden;background:#000}a{position:absolute;inset:0;display:block}img{width:100%;height:100%;object-fit:cover}span{position:absolute;left:50%;top:50%;width:68px;height:48px;margin:-24px 0 0 -34px;border-radius:14px;background:rgba(255,0,0,.92)}span:after{content:'';position:absolute;left:27px;top:14px;border-style:solid;border-width:10px 0 10px 18px;border-color:transparent transparent transparent #fff}a:hover span,a:focus-visible span{background:#ff0000}</style><a href='https://www.youtube.com/watch?v=UmTkRTxZJZg' target='_blank' aria-label='Putar video: Suasana kursus teknisi di LPK Quantum'><img src='https://i.ytimg.com/vi/UmTkRTxZJZg/hqdefault.jpg' alt=''><span></span></a>" src="https://www.youtube.com/embed/UmTkRTxZJZg" title="Suasana kursus teknisi di LPK Quantum" loading="lazy" frameborder="0" allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     </div>
 
     <figure class="hq-quote">
@@ -5471,7 +5483,31 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
     <a href="#home" class="back-to-top">
       <i class="ph-bold ph-arrow-up"></i>
     </a>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js" integrity="sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script id="swiper-lazy">
+      /* Swiper baru diunduh dan dijalankan saat slider mendekati layar */
+      var swiperLib;
+      function loadSwiper() {
+        return swiperLib || (swiperLib = new Promise(function (ok, fail) {
+          var s = document.createElement("script");
+          s.src = "https://cdn.jsdelivr.net/npm/swiper@11.2.10/swiper-bundle.min.js";
+          s.integrity = "sha384-2UI1PfnXFjVMQ7/ZDEF70CR943oH3v6uZrFQGGqJYlvhh4g6z6uVktxYbOlAczav";
+          s.crossOrigin = "anonymous";
+          s.referrerPolicy = "no-referrer";
+          s.onload = ok;
+          s.onerror = fail;
+          document.head.appendChild(s);
+        }));
+      }
+      function whenNear(sel, init) {
+        var el = document.querySelector(sel);
+        if (!el) return;
+        if (!("IntersectionObserver" in window)) { loadSwiper().then(init); return; }
+        var io = new IntersectionObserver(function (entries) {
+          if (entries.some(function (e) { return e.isIntersecting; })) { io.disconnect(); loadSwiper().then(init); }
+        }, { rootMargin: "150px 0px" });
+        io.observe(el);
+      }
+    </script>
 
     <script>
       // Mobile Menu Toggle
@@ -5710,7 +5746,8 @@ document.addEventListener("DOMContentLoaded", function () {
   // 2. JURUS SAKTI: PINDAHKAN SWIPER KE DALAM SINI BIAR JALAN DI MOBILE
   
   // Slider Instruktur
-  var swiperInstruktur = new Swiper(".instructor-slider", {
+  whenNear(".instructor-slider", function () {
+  new Swiper(".instructor-slider", {
     slidesPerView: 1,
     spaceBetween: 20,
     centeredSlides: true,
@@ -5722,30 +5759,14 @@ document.addEventListener("DOMContentLoaded", function () {
       1024: { slidesPerView: 3, centeredSlides: false }
     }
   });
+  });
 
 });
 
-var swiperSponsor = new Swiper(".sponsor-swiper", {
-    slidesPerView: 1,
-    spaceBetween: 30,
-    centeredSlides: true,
-    loop: false, // Karena baru satu banner, loop dimatikan dulu
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-    breakpoints: {
-      768: { slidesPerView: 1.2 } // Di desktop kelihatan sedikit potongan slide berikutnya
-    }
-  });
     </script>
       <script>
       // ===== SLIDER BANNER SPONSOR =====
-      if (typeof Swiper !== "undefined" && document.querySelector(".banner-slider__swiper")) {
+      whenNear(".banner-slider__swiper", function () {
         new Swiper(".banner-slider__swiper", {
           loop: true,
           centeredSlides: true,
@@ -5761,7 +5782,7 @@ var swiperSponsor = new Swiper(".sponsor-swiper", {
             1200: { slidesPerView: 1.7, spaceBetween: 24 },
           },
         });
-      }
+      });
 
       // ===== PAKET 1 =====
       (function () {
@@ -5808,5 +5829,24 @@ var swiperSponsor = new Swiper(".sponsor-swiper", {
         document.querySelectorAll(".js-year").forEach(function (el) { el.textContent = new Date().getFullYear(); });
       })();
     </script>
-  </body>
+  <script id="yt-lite-script">
+/* Video YouTube tampil sebagai thumbnail (srcdoc); player asli baru dimuat saat diklik. */
+(function () {
+  function arm(f) {
+    var d = f.contentDocument;
+    if (!d || !f.hasAttribute('srcdoc') || d.__ytArmed) return;
+    d.__ytArmed = true;
+    d.addEventListener('click', function (e) {
+      e.preventDefault();
+      f.src = 'https://www.youtube.com/embed/' + f.dataset.yt + '?autoplay=1';
+      f.removeAttribute('srcdoc');
+    });
+  }
+  document.querySelectorAll('iframe[data-yt]').forEach(function (f) {
+    f.addEventListener('load', function () { arm(f); });
+    arm(f);
+  });
+})();
+</script>
+</body>
 </html>
