@@ -1,19 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
   <head>
-<!-- Google tag (Analytics), dimuat setelah halaman selesai agar tidak memperlambat tampilan -->
+<!-- Google tag (Analytics), dimuat saat pengunjung berinteraksi (atau 10 detik setelah halaman selesai) agar tidak memperlambat tampilan -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  addEventListener('load', function () {
-    (window.requestIdleCallback || setTimeout)(function () {
+  (function () {
+    var loaded = false, ev = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+    function loadTag() {
+      if (loaded) return;
+      loaded = true;
+      ev.forEach(function (e) { removeEventListener(e, loadTag); });
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z';
       document.head.appendChild(s);
-    });
-  });
+    }
+    ev.forEach(function (e) { addEventListener(e, loadTag, { passive: true }); });
+    addEventListener('load', function () { setTimeout(loadTag, 10000); });
+  })();
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -1742,6 +1748,40 @@ body .section-title + .section-subtitle{margin:-30px auto 44px!important;text-al
         <div class="news-grid">
 
           <!-- BATAS AWAL BERITA -->
+
+          <div class="news-item visible" data-category="kegiatan">
+    <div class="news-image">
+            <img width="1600" height="901"
+            src="../assets/photos/section/berita-pelatihan-disperinaker-brebes.webp"
+            alt="Peserta pelatihan teknisi handphone Disperinaker Kabupaten Brebes berfoto bersama instruktur LPK Quantum Telecommunication"
+            loading="lazy"
+            />
+    </div>
+    <div class="news-content">
+        <p class="news-date">
+            <i class="ph-bold ph-calendar-blank"></i> 3 Desember 2026
+        </p>
+        <h3 class="news-title">
+            Bersama Disperinaker Brebes, LPK Quantum Latih 15 Teknisi Handphone hingga Sertifikasi BNSP
+        </h3>
+        <p class="news-excerpt">
+            BREBES — LPK Quantum Telecommunication Semarang bekerja sama dengan Dinas Perindustrian dan Tenaga Kerja (Disperinaker) Kabupaten Brebes menggelar pelatihan teknisi handphone selama empat hari, 30 November hingga 3 Desember 2026. Pelatihan ini diikuti 15 peserta dan bertujuan meningkatkan keterampilan serta kompetensi sumber daya manusia di bidang perbaikan handphone.
+
+            Selama pelatihan, peserta mendapat pembekalan teori, pemahaman teknis, dan praktik langsung teknik perbaikan handphone. Metode belajarnya dirancang agar peserta tidak hanya memahami teori, tetapi juga memiliki keterampilan praktis yang siap dipakai di dunia kerja maupun untuk membuka usaha servis sendiri.
+
+            Sebagai bentuk pengakuan kompetensi, peserta juga mengikuti uji sertifikasi melalui Badan Nasional Sertifikasi Profesi (BNSP). Peserta yang dinyatakan kompeten berhak memperoleh sertifikat BNSP sebagai bukti resmi kompetensi yang dimiliki.
+
+            Melalui kegiatan ini, peserta diharapkan dapat terus mengembangkan keterampilan, memperluas peluang kerja, dan berani membuka usaha mandiri sebagai teknisi handphone.
+
+            LPK Quantum Telecommunication mengucapkan terima kasih kepada Disperinaker Kabupaten Brebes atas kepercayaan, kesempatan, dan kerja sama dalam penyelenggaraan pelatihan ini. Merupakan kehormatan bagi kami dapat berbagi ilmu dan pengalaman serta turut meningkatkan kompetensi SDM di Kabupaten Brebes. Semoga sinergi ini terus terjalin dan membawa manfaat bagi kedua belah pihak serta masyarakat luas.
+
+            Bersama membangun SDM yang kompeten, mandiri, dan siap bersaing di dunia kerja.
+        </p>
+        <a href="#" class="news-link"
+            >Baca selengkapnya <i class="ph-bold ph-arrow-right"></i
+          ></a>
+    </div>
+</div>
 
           <div class="news-item visible" data-category="kegiatan">
     <div class="news-image">

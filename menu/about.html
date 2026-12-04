@@ -1,19 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<!-- Google tag (Analytics), dimuat setelah halaman selesai agar tidak memperlambat tampilan -->
+<!-- Google tag (Analytics), dimuat saat pengunjung berinteraksi (atau 10 detik setelah halaman selesai) agar tidak memperlambat tampilan -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-  addEventListener('load', function () {
-    (window.requestIdleCallback || setTimeout)(function () {
+  (function () {
+    var loaded = false, ev = ['scroll', 'pointerdown', 'keydown', 'touchstart', 'mousemove'];
+    function loadTag() {
+      if (loaded) return;
+      loaded = true;
+      ev.forEach(function (e) { removeEventListener(e, loadTag); });
       var s = document.createElement('script');
       s.async = true;
       s.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-T5FJG67Z';
       document.head.appendChild(s);
-    });
-  });
+    }
+    ev.forEach(function (e) { addEventListener(e, loadTag, { passive: true }); });
+    addEventListener('load', function () { setTimeout(loadTag, 10000); });
+  })();
 </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
