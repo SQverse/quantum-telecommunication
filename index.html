@@ -5846,6 +5846,7 @@ document.addEventListener("DOMContentLoaded", function () {
       e.preventDefault();
       f.src = 'https://www.youtube.com/embed/' + f.dataset.yt + '?autoplay=1';
       f.removeAttribute('srcdoc');
+      document.dispatchEvent(new Event('qvideo:play'));
     });
   }
   document.querySelectorAll('iframe[data-yt]').forEach(function (f) {
@@ -5854,5 +5855,6 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 })();
 </script>
+<script src="assets/js/bg-music.js" defer></script>
 </body>
 </html>
