@@ -32,7 +32,9 @@
     <meta property="og:title" content="Kursus Teknisi HP Semarang - LPK Quantum Telecommunication" />
     <meta property="og:description" content="Pelatihan teknisi HP di Semarang sejak 2008. Kelas tatap muka 10 hari atau online 25 pertemuan live, dari nol sampai siap buka servis. 5.000+ alumni." />
     <meta property="og:url" content="https://quantumtelecom.id/" />
-    <meta property="og:image" content="https://quantumtelecom.id/assets/photos/CTA/hero1.jpg" />
+    <meta property="og:image" content="https://quantumtelecom.id/assets/photos/CTA/preview-link.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:locale" content="id_ID" />
     <script type="application/ld+json">
     {
@@ -4017,8 +4019,7 @@
   opacity: 1;      /* jangan ikut animasi fade-in section umum */
   transform: none;
 }
-.hero-full__bg--main { background-image: url('assets/photos/CTA/hero1.webp'); }
-@media (max-width: 768px) { .hero-full__bg--main { background-image: url('assets/photos/CTA/hero1-m.webp'); } }
+.hero-full__bg--main { background-image: url('assets/photos/CTA/hero-kelas.webp'); }
 .hero-full__bg {
   position: absolute;
   inset: 0;
@@ -4027,11 +4028,13 @@
   transform: scale(1.05);
   animation: heroZoom 18s ease-out forwards;
 }
+/* Di layar tegak foto terpotong kiri-kanan: geser supaya pengajarnya tetap terlihat */
+@media (max-aspect-ratio: 1/1) { .hero-full__bg--main { background-position: 76% center; } }
 @keyframes heroZoom { to { transform: scale(1); } }
 .hero-full__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(10, 25, 50, 0.55) 0%, rgba(10, 25, 50, 0.65) 55%, rgba(10, 25, 50, 0.9) 100%);
+  background: linear-gradient(180deg, rgba(10, 25, 50, 0.64) 0%, rgba(10, 25, 50, 0.7) 55%, rgba(10, 25, 50, 0.9) 100%);
 }
 .hero-full__content {
   position: relative;
